@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BuildMasters | Find Trusted Construction Professionals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Connect homeowners with verified construction professionals — framers, plumbers, HVAC, roofers, tilers, flooring experts, and more.">
+
+<style>
+:root {
+  --primary:#0F2A44;
+  --secondary:#F59E0B;
+  --bg:#F5F7FA;
+  --text:#1F2933;
+  --card:#ffffff;
+  --success:#16a34a;
+}
+* { box-sizing:border-box; font-family:system-ui, sans-serif; }
+body { margin:0; background:var(--bg); color:var(--text); }
+
+header {
+  background:var(--primary);
+  color:#fff;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+header h1 { margin:0; font-size:22px; }
+nav a { color:#fff; margin-left:16px; text-decoration:none; font-weight:500; }
+
+section { padding:60px 20px; max-width:1200px; margin:auto; }
+
+.hero {
+  background: linear-gradient(rgba(15,42,68,.85), rgba(15,42,68,.85)), url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c");
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  text-align:center;
+  padding:80px 20px;
+}
+.hero h2 { font-size:34px; margin-bottom:10px; }
+.hero p { max-width:650px; margin:auto; font-size:18px; }
+
+.search-box { margin-top:30px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+input, select, textarea, button { padding:12px; font-size:16px; border-radius:6px; border:1px solid #ccc; }
+button { background:var(--secondary); border:none; cursor:pointer; font-weight:600; transition:0.2s; }
+button:hover { opacity:0.85; }
+
+h3 { text-align:center; font-size:28px; margin-bottom:30px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+.card { background:var(--card); padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+.badge { display:inline-block; background:var(--success); color:#fff; font-size:12px; padding:4px 8px; border-radius:4px; margin-top:6px; }
+
+.steps div { text-align:center; padding:20px; }
+.cta { background:var(--primary); color:#fff; text-align:center; padding:70px 20px; border-radius:10px; }
+
+form { max-width:520px; margin:auto; display:flex; flex-direction:column; gap:12px; }
+form input, form select, form textarea { border:1px solid #ccc; border-radius:6px; }
+form button { background:var(--secondary); border:none; cursor:pointer; font-weight:600; }
+
+footer { background:#111; color:#ccc; text-align:center; padding:24px; font-size:14px; }
+footer a { color:#ccc; margin:0 8px; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BuildMasters</h1>
+  <nav>
+    <a href="#browse">Browse</a>
+    <a href="#how">How It Works</a>
+    <a href="#join">Join as Pro</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Find Trusted Construction Professionals Near You</h2>
+  <p>Search and connect with verified framers, plumbers, HVAC technicians, roofers, tilers, flooring specialists, contractors, and more.</p>
+  <div class="search-box">
+    <input id="searchInput" placeholder="Search by trade or city" aria-label="Search professionals">
+    <select id="tradeFilter" aria-label="Filter by trade">
+      <option value="">All Trades</option>
+      <option>Framer</option>
+      <option>Plumber</option>
+      <option>HVAC</option>
+      <option>Roofer</option>
+      <option>Tiler</option>
+      <option>Flooring</option>
+      <option>Contractor</option>
+      <option>Driveway / Paving</option>
+      <option>Furnace / Boiler</option>
+      <option>Other</option>
+    </select>
+  </div>
+</section>
+
+<section id="browse">
+  <h3>Featured Professionals</h3>
+  <div class="grid" id="results"></div>
+</section>
+
+<section id="how">
+  <h3>How BuildMasters Works</h3>
+  <div class="grid steps">
+    <div class="card">🔍 Search for the trade you need</div>
+    <div class="card">📞 Contact verified professionals</div>
+    <div class="card">🏠 Get quality work done</div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <h3>Are You a Construction Professional?</h3>
+  <p>Join BuildMasters and get discovered by homeowners actively looking for your services.</p>
+  <button onclick="document.getElementById('joinForm').scrollIntoView()">Join as a Pro</button>
+</section>
+
+<section>
+  <h3>Join BuildMasters</h3>
+  <form id="joinForm">
+    <input placeholder="Business Name" required>
+    
+    <select id="tradeSelect" required onchange="toggleOtherTrade(this)">
+      <option value="">Select Trade</option>
+      <option>Framer</option>
+      <option>Plumber</option>
+      <option>HVAC</option>
+      <option>Roofer</option>
+      <option>Tiler</option>
+      <option>Flooring</option>
+      <option>Contractor</option>
+      <option>Driveway / Paving</option>
+      <option>Furnace / Boiler</option>
+      <option>Other</option>
+    </select>
+    
+    <input type="text" id="otherTrade" placeholder="Enter your trade" style="display:none;">
+    
+    <input placeholder="City" required>
+    <input type="text" placeholder="Phone" required>
+    <input type="email" placeholder="Email" required>
+    <textarea rows="4" placeholder="Describe your services"></textarea>
+    <button type="submit">Submit Application</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h3>Contact Us</h3>
+  <form>
+    <input placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © BuildMasters • Connecting homeowners with skilled construction professionals<br>
+  <a href="#">Privacy</a> | <a href="#">Terms</a>
+</footer>
+
+<script>
+// Professionals data including Builtzaar as top trusted fallback
+const professionals = [
+  { 
+    name:"Builtzaar", 
+    trade:"All Trades", 
+    city:"Ontario", 
+    verified:true,
+    website:"https://builtzaar.com",
+    email:"info@builtzaar.com",
+    phone:"437 799 8171",
+    note:"If you don’t find the service here, contact Builtzaar for help with your job."
+  },
+  { name:"ABC Framing", trade:"Framer", city:"Toronto", verified:true },
+  { name:"QuickFix Plumbing", trade:"Plumber", city:"Brampton", verified:true },
+  { name:"CoolAir HVAC", trade:"HVAC", city:"Mississauga", verified:false },
+  { name:"Solid Roofers", trade:"Roofer", city:"Scarborough", verified:true }
+];
+
+const results = document.getElementById("results");
+const searchInput = document.getElementById("searchInput");
+const tradeFilter = document.getElementById("tradeFilter");
+
+function render() {
+  results.innerHTML="";
+  const term = searchInput.value.toLowerCase();
+  const trade = tradeFilter.value;
+
+  professionals
+    .filter(p =>
+      (p.name.toLowerCase().includes(term) ||
+       p.city.toLowerCase().includes(term) ||
+       p.trade.toLowerCase().includes(term)) &&
+      (trade==="" || p.trade===trade)
+    )
+    .forEach(p=>{
+      let specialBuiltzaar="";
+      if(p.name==="Builtzaar") {
+        specialBuiltzaar=`<br><em style="color:var(--secondary);">${p.note}</em>
+        <br><a href="${p.website}" target="_blank">Website</a> • Email: ${p.email} • Phone: ${p.phone}`;
+      }
+      results.innerHTML+=`
+        <div class="card">
+          <strong>${p.name}</strong><br>
+          ${p.trade} • ${p.city}<br>
+          ${p.verified ? '<span class="badge">Verified</span>' : ''} 
+          ${specialBuiltzaar}
+        </div>`;
+    });
+}
+
+searchInput.addEventListener("input",render);
+tradeFilter.addEventListener("change",render);
+render();
+
+// Show/hide "Other trade" input
+function toggleOtherTrade(select) {
+  const other = document.getElementById("otherTrade");
+  if(select.value==="Other") other.style.display="block";
+  else other.style.display="none";
+}
+</script>
+
+</body>
+</html>
